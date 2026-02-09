@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Daftar Akun - Kalkulator Produktivitas Pertanian</title>
+    <link rel="stylesheet" href="daftar.css">
+</head>
+<body>
+    <!-- Halaman Registrasi -->
+    <div class="login-container">
+        <div class="login-box">
+            <div class="login-header">
+                <img src="logo-distan-buleleng.jpeg" alt="Logo Dinas Pertanian Kabupaten Buleleng" class="org-logo">
+                <h1>Daftar Akun Baru</h1>
+                <p>Kalkulator Produktivitas Pertanian</p>
+            </div>
+
+            <form id="registerForm" class="login-form" onsubmit="handleRegister(event)">
+                <div class="form-group">
+                    <label for="regUsername">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                            <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                            <circle cx="12" cy="7" r="4" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                        Username
+                    </label>
+                    <input type="text" id="regUsername" placeholder="Masukkan username" required minlength="3">
+                </div>
+
+                <div class="form-group">
+                    <label for="regEmail">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                            <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z" stroke-width="2"/>
+                            <polyline points="22,6 12,13 2,6" stroke-width="2"/>
+                        </svg>
+                        Email
+                    </label>
+                    <input type="email" id="regEmail" placeholder="Masukkan email" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="regPassword">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                            <rect x="3" y="11" width="18" height="11" rx="2" ry="2" stroke-width="2"/>
+                            <path d="M7 11V7a5 5 0 0 1 10 0v4" stroke-width="2" stroke-linecap="round"/>
+                        </svg>
+                        Password
+                    </label>
+                    <input type="password" id="regPassword" placeholder="Masukkan password" required minlength="6">
+                </div>
+
+                <div class="form-group">
+                    <label for="regConfirmPassword">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                            <rect x="3" y="11" width="18" height="11" rx="2" ry="2" stroke-width="2"/>
+                            <path d="M7 11V7a5 5 0 0 1 10 0v4" stroke-width="2" stroke-linecap="round"/>
+                        </svg>
+                        Konfirmasi Password
+                    </label>
+                    <input type="password" id="regConfirmPassword" placeholder="Konfirmasi password" required minlength="6">
+                </div>
+
+                <button type="submit" class="login-btn">Daftar</button>
+            </form>
+
+            <div class="login-footer">
+                <p id="registerMessage" class="login-message"></p>
+                <p class="login-info">Sudah punya akun? <a href="login.html">Masuk di sini</a></p>
+            </div>
+        </div>
+
+        <div class="login-background">
+            <div class="blob blob-1"></div>
+            <div class="blob blob-2"></div>
+            <div class="blob blob-3"></div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

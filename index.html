@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kalkulator Produktivitas Pertanian</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Halaman Pilih Sektor -->
+    <div id="sectorSelectionPage" class="page active">
+        <div class="user-header">
+            <div class="user-info">
+                <span class="user-avatar">👤</span>
+                <span id="username-display" class="username-display">User</span>
+            </div>
+            <button id="logoutBtn" class="logout-btn">Keluar</button>
+        </div>
+
+        <div class="background-overlay">
+            <div class="pattern-overlay"></div>
+            <div class="calculator-mockup">
+                <div class="mockup-display">127.89</div>
+                <div class="mockup-buttons">
+                    <button>CE</button><button>÷</button><button>×</button><button class="yellow">-</button>
+                    <button>7</button><button>8</button><button>9</button><button class="yellow tall">+</button>
+                    <button>4</button><button>5</button><button>6</button>
+                    <button>1</button><button>2</button><button>3</button><button class="yellow tall">=</button>
+                    <button class="wide">0</button><button>.</button>
+                </div>
+            </div>
+            <div class="icon wheat-1">🌾</div>
+            <div class="icon wheat-2">🌾</div>
+            <div class="icon sprout">🌱</div>
+        </div>
+
+        <div class="container">
+            <div class="header-section">
+                <h1>Kalkulator Produktivitas Pertanian</h1>
+                <p>Dinas Pertanian Kabupaten Buleleng</p>
+                <p>Pilih Sub Sektor untuk Melanjutkan</p>
+            </div>
+
+            <div class="sectors-grid">
+                <div class="sector-card" data-sector="pangan">
+                    <div class="sector-icon">🌾</div>
+                    <h2>Tanaman Pangan</h2>
+                    <p>Padi, Jagung, Kedelai, Kacang Tanah, Ubi Kayu, Ubi Jalar</p>
+                </div>
+
+                <div class="sector-card" data-sector="hortikultura">
+                    <div class="sector-icon">🥬</div>
+                    <h2>Hortikultura</h2>
+                    <p>Sayuran, Buah-buahan, Tanaman Hias</p>
+                </div>
+
+                <div class="sector-card" data-sector="peternakan">
+                    <div class="sector-icon">🐄</div>
+                    <h2>Peternakan</h2>
+                    <p>Sapi, Kambing, Ayam, dan lainnya</p>
+                </div>
+            </div>
+
+
+        </div>
+    </div>
+
+    <!-- Halaman Kalkulator -->
+    <div id="calculatorPage" class="page">
+        <!-- History Panel -->
+        <div id="historyPanel" class="history-panel">
+            <div class="history-header">
+                <h3>📋 Riwayat</h3>
+                <button id="toggleHistoryBtn" class="toggle-history-btn">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                        <polyline points="15 18l-6-6 6-6" stroke-width="2" stroke-linecap="round"/>
+                    </svg>
+                </button>
+            </div>
+            <div id="historyList" class="history-list">
+                <p class="empty-history">Belum ada riwayat</p>
+            </div>
+        </div>
+
+        <div class="calc-container">
+            <button id="backButton" class="back-button">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                    <path d="M15 18l-6-6 6-6" stroke-width="2" stroke-linecap="round"/>
+                </svg>
+                Kembali
+            </button>
+
+            <div class="calc-card">
+                <div id="calcHeader" class="calc-header">
+                    <div class="header-icon" id="headerIcon">🌾</div>
+                    <div>
+                        <h2 id="sectorTitle">Tanaman Pangan</h2>
+                        <p>Kalkulator Produktivitas</p>
+                    </div>
+                </div>
+
+                <div class="calc-body">
+                    <div id="formSection" class="form-section">
+                        <div class="form-grid">
+                            <div class="form-group">
+                                <label id="labelNama">Nama Kelompok Tani</label>
+                                <input type="text" id="namaKelompok" placeholder="Masukkan nama...">
+                            </div>
+
+                            <div class="form-group">
+                                <label>Lokasi/Desa</label>
+                                <input type="text" id="lokasi" placeholder="Masukkan lokasi...">
+                            </div>
+
+                            <div class="form-group" id="komoditasGroup">
+                                <label>Jenis Komoditas</label>
+                                <select id="jenisKomoditas">
+                                    <option value="">Pilih Komoditas</option>
+                                </select>
+                            </div>
+
+                            <div class="form-group" id="jenisternakGroup" style="display: none;">
+                                <label>Jenis Ternak</label>
+                                <select id="jenisTernak">
+                                    <option value="">Pilih Jenis Ternak</option>
+                                </select>
+                            </div>
+
+                            <div class="form-group" id="varietasGroup">
+                                <label>Jenis Varietas</label>
+                                <input type="text" id="jenisVarietas" placeholder="Masukkan varietas...">
+                            </div>
+
+                            <div class="form-group" id="luasPanenGroup">
+                                <label>Luas Panen (Ha)</label>
+                                <input type="number" id="luasPanen" step="0.01" placeholder="0.00">
+                            </div>
+
+                            <div class="form-group">
+                                <label id="labelBerat">Berat Ubinan (Kg)</label>
+                                <input type="number" id="beratUbinan" step="0.01" placeholder="0.00">
+                            </div>
+                        </div>
+
+                        <div class="button-group">
+                            <button id="calculateBtn" class="btn-calculate">Hitung</button>
+                            <button id="resetBtn" class="btn-reset">
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                                    <path d="M1 4v6h6M23 20v-6h-6" stroke-width="2"/>
+                                    <path d="M20.49 9A9 9 0 0 0 5.64 5.64L1 10m22 4l-4.64 4.36A9 9 0 0 1 3.51 15" stroke-width="2"/>
+                                </svg>
+                                Reset
+                            </button>
+                        </div>
+                    </div>
+
+                    <div id="resultsSection" style="display: none;">
+                        <div class="results-header">
+                            <h3>Hasil Perhitungan</h3>
+                            <div class="results-actions">
+                                <button id="copyBtn" class="btn-copy">
+                                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                                        <rect x="9" y="9" width="13" height="13" rx="2" stroke-width="2"/>
+                                        <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" stroke-width="2"/>
+                                    </svg>
+                                    Salin Hasil
+                                </button>
+                                <button id="exportExcelBtn" class="btn-export">
+                                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                                        <path d="M13 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z" stroke-width="2"/>
+                                        <polyline points="13 2 13 9 20 9" stroke-width="2"/>
+                                        <path d="M8 13h8M8 17h8" stroke-width="2"/>
+                                    </svg>
+                                    Ekspor Excel
+                                </button>
+                                <button id="exportPdfBtn" class="btn-export">
+                                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                                        <path d="M13 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z" stroke-width="2"/>
+                                        <polyline points="13 2 13 9 20 9" stroke-width="2"/>
+                                    </svg>
+                                    Ekspor PDF
+                                </button>
+                                <button id="resetBtn2" class="btn-reset-alt">
+                                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                                        <path d="M1 4v6h6M23 20v-6h-6" stroke-width="2"/>
+                                        <path d="M20.49 9A9 9 0 0 0 5.64 5.64L1 10m22 4l-4.64 4.36A9 9 0 0 1 3.51 15" stroke-width="2"/>
+                                    </svg>
+                                    Reset
+                                </button>
+                            </div>
+                        </div>
+
+                        <div class="gradient-line"></div>
+
+                        <div id="inputDataSection" class="input-data-section"></div>
+                        <div id="resultDataSection" class="result-data-section"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Libraries untuk Export -->
+    <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+    <script>
+        // Verify libraries are loaded
+        window.addEventListener('load', function() {
+            if (typeof XLSX === 'undefined') {
+                console.error('XLSX library failed to load');
+            } else {
+                console.log('XLSX library loaded successfully');
+            }
+            if (typeof html2pdf === 'undefined') {
+                console.error('html2pdf library failed to load');
+            } else {
+                console.log('html2pdf library loaded successfully');
+            }
+        });
+    </script>
+    <script src="script.js"></script>
+</body>
+</html>

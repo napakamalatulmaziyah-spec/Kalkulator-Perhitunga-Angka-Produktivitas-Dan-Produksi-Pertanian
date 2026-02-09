@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login - Kalkulator Produktivitas Pertanian</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Halaman Login -->
+    <div id="loginPage" class="page active">
+        <div class="login-container">
+            <div class="login-box">
+                <div class="login-header">
+                    <img src="logo-distan-buleleng.jpeg" alt="Logo Dinas Pertanian Kabupaten Buleleng" class="org-logo">
+                    <h1>Kalkulator Produktivitas</h1>
+                    <p>Dinas Pertanian Kabupaten Buleleng</p>
+                </div>
+
+                <form id="loginForm" class="login-form" onsubmit="handleLogin(event)">
+                    <div class="form-group">
+                        <label for="username">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                                <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                                <circle cx="12" cy="7" r="4" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                            </svg>
+                            Username
+                        </label>
+                        <input type="text" id="username" placeholder="Masukkan username" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="password">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                                <rect x="3" y="11" width="18" height="11" rx="2" ry="2" stroke-width="2"/>
+                                <path d="M7 11V7a5 5 0 0 1 10 0v4" stroke-width="2" stroke-linecap="round"/>
+                            </svg>
+                            Password
+                        </label>
+                        <input type="password" id="password" placeholder="Masukkan password" required>
+                        <a href="#" class="forgot-password">Lupa Kata Sandi?</a>
+                    </div>
+
+                    <button type="submit" class="login-btn">Masuk</button>
+                </form>
+
+                <div class="login-footer">
+                    <p id="loginMessage" class="login-message"></p>
+                    <p class="login-info">Belum punya akun? <a href="daftar.html">Daftar di sini</a></p>
+                </div>
+            </div>
+
+            <div class="login-background">
+                <div class="blob blob-1"></div>
+                <div class="blob blob-2"></div>
+                <div class="blob blob-3"></div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Authentication state
+        let isLoggedIn = false;
+        let currentUser = null;
+
+        // Demo users (dalam praktik nyata, gunakan server backend)
+        const users = {
+            'admin': '1234',
+            'user': 'password'
+        };
+
+        // Registered users storage
+        let registeredUsers = {};
+
+        // Load registered users from localStorage
+        function loadRegisteredUsers() {
+            const savedUsers = localStorage.getItem('registeredUsers');
+            if (savedUsers) {
+                try {
+                    registeredUsers = JSON.parse(savedUsers);
+                } catch (e) {
+                    registeredUsers = {};
+                }
+            }
+        }
+
+        // Save registered users to localStorage
+        function saveRegisteredUsers() {
+            localStorage.setItem('registeredUsers', JSON.stringify(registeredUsers));
+        }
+
+        // Load registered users on startup
+        loadRegisteredUsers();
+
+        // Handle Login
+        function handleLogin(event) {
+            event.preventDefault();
+            
+            console.log('Login form submitted');
+
+            const username = document.getElementById('username').value;
+            const password = document.getElementById('password').value;
+            const messageEl = document.getElementById('loginMessage');
+            const submitBtn = event.target.querySelector('button[type="submit"]');
+
+            console.log('Username:', username);
+
+            // Disable button during processing
+            submitBtn.disabled = true;
+            submitBtn.textContent = 'Memproses...';
+
+            // Validasi credentials
+            if ((registeredUsers[username] && registeredUsers[username].password === password) ||
+                (users[username] && users[username] === password)) {
+                isLoggedIn = true;
+                currentUser = username;
+
+                console.log('Login successful for user:', username);
+
+                // Simpan ke localStorage
+                localStorage.setItem('userLogin', JSON.stringify({
+                    isLoggedIn: true,
+                    username: username
+                }));
+
+                console.log('User data saved to localStorage');
+
+                // Show success message
+                messageEl.textContent = '✅ Login berhasil! Mengalihkan...';
+                messageEl.style.color = '#10b981';
+
+                // Clear form
+                document.getElementById('loginForm').reset();
+
+                // Redirect to sector selection page in index.html after a short delay
+                console.log('Redirecting to index.html in 800ms...');
+                setTimeout(function() {
+                    console.log('Executing redirect now...');
+                    try {
+                        window.location.href = 'index.html';
+                    } catch (error) {
+                        console.error('Redirect error:', error);
+                        // Fallback redirect method
+                        window.location.replace('index.html');
+                    }
+                }, 800);
+            } else {
+                console.log('Login failed - invalid credentials');
+                messageEl.textContent = '❌ Username atau password salah!';
+                messageEl.style.color = '#ef4444';
+                document.getElementById('password').value = '';
+                
+                // Re-enable button
+                submitBtn.disabled = false;
+                submitBtn.textContent = 'Masuk';
+            }
+        }
+    </script>
+</body>
+</html>
